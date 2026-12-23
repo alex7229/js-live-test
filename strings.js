@@ -2,8 +2,11 @@
 //    Careful not to change the i inside other words (like pair).
 //    Expected: When I went to the mall I bought a pair of shoes.
 var sentence = 'When i went to the mall i bought a pair of shoes.';
-
+const lowerCaseSentence =sentence.replaceAll(new RegExp(/ i /g), " I ")
+console.log(lowerCaseSentence)
 
 // 2. Count how many times the letter a appears in the text below. Count both upper and lower case A's.
 //    Expected: 13
 var text = 'A lazy cat sat on a warm mat and Anna ate an apple.';
+var withoutA = text.replaceAll(new RegExp(/[aA]/g), "")
+console.log(text.length - withoutA.length)

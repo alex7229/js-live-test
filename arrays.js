@@ -11,12 +11,23 @@ var contacts = [
 
 // 1. Print how many contacts are in the list.
 //    Expected: 5
+console.log(contacts.length)
 
 
 // 2. Create a new list named instructors that contains only the contacts whose title is 'instructor'.
 //    Do not modify the original contacts list.
 //    Expected: 3 contacts (Mark, Darryl, Tom)
+const instructors = contacts.filter(contact => contact.title === "instructor").map(contact => contact.name.split(" ")[0])
+console.log(instructors)
 
 
 // 3. Using instructors, create a list named instructorEmails that contains only their email addresses.
 //    Expected: mark@boisecodeworks.com, darryl@boisecodeworks.com, tom@boisecodeworks.com
+const instructorEmails = instructors.map(instructorName => {
+    const contact = contacts.find(contact => {
+        const contactName = contact.name.split(" ")[0]
+        return contactName == instructorName
+    })
+    return contact.email
+})
+console.log(instructorEmails)

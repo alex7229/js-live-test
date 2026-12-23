@@ -30,7 +30,23 @@ var crayola1990 = [
 ];
 
 function slugify(names) {
-    // TODO
+    const sluggified = names.map(name => name
+        .toLowerCase()
+        .trim()
+        .replaceAll(new RegExp(/\'/g), "")
+        .replaceAll(new RegExp(/\s+/g), "-")
+    )
+    const withIndices = []
+    sluggified.forEach(name => {
+        const usedNames = withIndices.filter(indexedName => name === indexedName.replaceAll(new RegExp(/-{0-9}+/g), ""))
+        if (usedNames.includes(name)) {
+            withIndices.push(`${name}-${usedNames.length + 1}`)
+        } else {
+            withIndices.push(name)
+        }
+    })
+
+    return withIndices
 }
 
 console.log(slugify(crayola1990));
